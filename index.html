@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌸 Kawaii Калькулятор Калорий | Точный расчет КБЖУ</title>
+    <meta name="description" content="Милый и точный калькулятор калорий! Рассчитай норму по формулам Миффлина и Харриса-Бенедикта для похудения, набора веса или поддержания формы">
+    <meta name="keywords" content="калькулятор калорий, kawaii, милый, КБЖУ, формула Миффлина, формула Харриса-Бенедикта">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Фон с сердечками и звездами -->
+    <div class="background-animation">
+        <div class="heart"></div>
+        <div class="heart"></div>
+        <div class="heart"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+    </div>
+
+    <!-- Шапка -->
+    <header class="kawaii-header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <img src="icon.png" alt="Логотип Kawaii Calorie" class="icon-img">
+                    </div>
+                    <div class="logo-text">
+                        <h1>Kawaii Calorie</h1>
+                        <p class="logo-subtitle">Точный расчет калорий</p>
+                    </div>
+                </div>
+                
+                <nav class="kawaii-nav">
+                    <ul class="nav-menu" id="navMenu">
+                        <li><a href="#calculator" class="nav-link active"><i class="fas fa-calculator"></i> Калькулятор</a></li>
+                        <li><a href="#formulas" class="nav-link"><i class="fas fa-chart-line"></i> Формулы</a></li>
+                        <li><a href="#kbju" class="nav-link"><i class="fas fa-utensils"></i> КБЖУ</a></li>
+                        <li><a href="#tips" class="nav-link"><i class="fas fa-lightbulb"></i> Советы</a></li>
+                        <li><a href="#contact" class="nav-link"><i class="fas fa-envelope"></i> Контакты</a></li>
+                    </ul>
+                    <button class="menu-toggle" id="menuToggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </nav>
+            </div>
+            
+            <div class="hero-section">
+                <div class="hero-text">
+                    <h2>Рассчитай свою норму калорий <span class="kawaii-text">точно и легко!</span></h2>
+                    <p>Узнай свою потребность в калориях и КБЖУ для достижения любых целей с нашим милым калькулятором!</p>
+                    <a href="#calculator" class="kawaii-btn">
+                        <i class="fas fa-heart"></i> Начать расчет
+                    </a>
+                </div>
+                <div class="hero-image">
+                    <div class="cute-characters">
+                        <div class="character character-1">
+                            <img src="kawaiifood.png" alt="Весы для еды" class="character-img">
+                        </div>
+                        <div class="character character-2">
+                            <img src="kawaiifood1.png" alt="Салат" class="character-img">
+                        </div>
+                        <div class="character character-3">
+                            <img src="kawaiifood2.png" alt="Фрукты" class="character-img">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+<!-- Основной контент -->
+<main>
+    <!-- Калькулятор -->
+    <section id="calculator" class="calculator-section">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-icon">
+                    <img src="calculator.png" alt="Иконка калькулятора" class="icon-img">
+                </div>
+                <h2>Калькулятор калорий</h2>
+                <p class="section-subtitle">Введи свои данные для точного расчета</p>
+            </div>
+            
+            <div class="calculator-wrapper">
+                <div class="calculator-form kawaii-card">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="kawaii-label">
+                                Пол
+                            </label>
+                            <div class="radio-group">
+                                <label class="kawaii-radio">
+                                    <input type="radio" name="gender" value="male" checked>
+                                    <span class="radio-custom"></span>
+                                    <span class="radio-text">Мужской</span>
+                                </label>
+                                <label class="kawaii-radio">
+                                    <input type="radio" name="gender" value="female">
+                                    <span class="radio-custom"></span>
+                                    <span class="radio-text">Женский</span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="kawaii-label">
+                                Возраст
+                            </label>
+                            <div class="input-with-decoration">
+                                <input type="number" id="age" min="15" max="100" value="25" class="kawaii-input">
+                                <span class="input-decoration">лет</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="kawaii-label">
+                                Вес
+                            </label>
+                            <div class="input-with-decoration">
+                                <input type="number" id="weight" min="30" max="200" value="65" class="kawaii-input">
+                                <span class="input-decoration">кг</span>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="kawaii-label">
+                                Рост
+                            </label>
+                            <div class="input-with-decoration">
+                                <input type="number" id="height" min="100" max="250" value="170" class="kawaii-input">
+                                <span class="input-decoration">см</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="kawaii-label">
+                            Уровень активности
+                        </label>
+                        <select id="activity" class="kawaii-select">
+                            <option value="1.2">Сидячий образ жизни (офисная работа)</option>
+                            <option value="1.375">Легкая активность (1-3 тренировки в неделю)</option>
+                            <option value="1.55" selected>Умеренная активность (3-5 тренировок в неделю)</option>
+                            <option value="1.725">Высокая активность (6-7 тренировок в неделю)</option>
+                            <option value="1.9">Очень высокая активность (профессиональный спорт)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="kawaii-label">
+                                Формула расчета
+                            </label>
+                            <select id="formula" class="kawaii-select">
+                                <option value="mifflin">Миффлина-Сан Жеора (современная)</option>
+                                <option value="harris">Харриса-Бенедикта (классическая)</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="kawaii-label">
+                                Цель
+                            </label>
+                            <select id="goal" class="kawaii-select">
+                                <option value="loss">Похудение</option>
+                                <option value="maintain" selected>Поддержание веса</option>
+                                <option value="gain">Набор массы</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-buttons">
+                        <button id="calculateBtn" class="kawaii-btn primary">
+                            Рассчитать КБЖУ
+                        </button>
+                        <button id="resetBtn" class="kawaii-btn secondary">
+                            Сбросить
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="calculator-results kawaii-card" id="resultsContainer">
+                    <div class="results-header">
+                        <div class="results-icon">
+                        </div>
+                        <h3>Результаты расчета</h3>
+                        <p id="formulaUsed" class="results-subtitle">Формула: Миффлина-Сан Жеора</p>
+                    </div>
+                    
+                    <div class="results-main">
+                        <div class="result-card">
+                            <div class="result-icon">
+                            </div>
+                            <div class="result-content">
+                                <h4>Базовый метаболизм (BMR)</h4>
+                                <div class="result-value" id="bmrResult">0</div>
+                                <p>ккал в состоянии покоя</p>
+                            </div>
+                        </div>
+                        
+                        <div class="result-card">
+                            <div class="result-icon">
+                            </div>
+                            <div class="result-content">
+                                <h4>Для поддержания веса</h4>
+                                <div class="result-value" id="maintainResult">0</div>
+                                <p>ккал в день</p>
+                            </div>
+                        </div>
+                        
+                        <div class="result-card highlight">
+                            <div class="result-icon">
+                            </div>
+                            <div class="result-content">
+                                <h4 id="goalLabel">Для вашей цели</h4>
+                                <div class="result-value" id="goalResult">0</div>
+                                <p id="goalDescription">ккал в день</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="kbju-results">
+                        <h4>
+                            <class="label-icon">
+                            Рекомендуемое КБЖУ
+                        </h4>
+                        <div class="macronutrients">
+                            <div class="macro-card protein">
+                                <div class="macro-icon">
+                                </div>
+                                <div class="macro-info">
+                                    <h5>Белки</h5>
+                                    <div class="macro-value" id="proteinResult">0 г</div>
+                                    <div class="macro-percent" id="proteinPercent">0%</div>
+                                </div>
+                                <div class="macro-bar">
+                                    <div class="macro-fill" id="proteinBar"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="macro-card fat">
+                                <div class="macro-icon">
+                                </div>
+                                <div class="macro-info">
+                                    <h5>Жиры</h5>
+                                    <div class="macro-value" id="fatResult">0 г</div>
+                                    <div class="macro-percent" id="fatPercent">0%</div>
+                                </div>
+                                <div class="macro-bar">
+                                    <div class="macro-fill" id="fatBar"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="macro-card carbs">
+                                <div class="macro-icon">
+                                </div>
+                                <div class="macro-info">
+                                    <h5>Углеводы</h5>
+                                    <div class="macro-value" id="carbsResult">0 г</div>
+                                    <div class="macro-percent" id="carbsPercent">0%</div>
+                                </div>
+                                <div class="macro-bar">
+                                    <div class="macro-fill" id="carbsBar"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Формулы -->
+    <section id="formulas" class="formulas-section">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-icon">
+                    <img src="graphik.png" alt="Формулы" class="icon-img">
+                </div>
+                <h2>Методы расчета</h2>
+                <p class="section-subtitle">Узнайте о точных формулах расчета калорий</p>
+            </div>
+            
+            <div class="formulas-grid">
+                <div class="formula-card kawaii-card">
+                    <div class="formula-header">
+                        <div class="formula-icon">
+                        </div>
+                        <h3>Формула Миффлина-Сан Жеора</h3>
+                        <span class="formula-badge">Рекомендуется</span>
+                    </div>
+                    <div class="formula-content">
+                        <p>Разработана в 2005 году и считается самой точной для современных людей.</p>
+                        <div class="formula-equation">
+                            <h4>Для мужчин:</h4>
+                            <p>BMR = 10 × вес + 6.25 × рост - 5 × возраст + 5</p>
+                        </div>
+                        <div class="formula-equation">
+                            <h4>Для женщин:</h4>
+                            <p>BMR = 10 × вес + 6.25 × рост - 5 × возраст - 161</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="formula-card kawaii-card">
+                    <div class="formula-header">
+                        <div class="formula-icon">
+                        </div>
+                        <h3>Формула Харриса-Бенедикта</h3>
+                        <span class="formula-badge">Классика</span>
+                    </div>
+                    <div class="formula-content">
+                        <p>Обновленная версия 1984 года, основанная на оригинальной формуле 1919 года.</p>
+                        <div class="formula-equation">
+                            <h4>Для мужчин:</h4>
+                            <p>BMR = 88.362 + (13.397 × вес) + (4.799 × рост) - (5.677 × возраст)</p>
+                        </div>
+                        <div class="formula-equation">
+                            <h4>Для женщин:</h4>
+                            <p>BMR = 447.593 + (9.247 × вес) + (3.098 × рост) - (4.330 × возраст)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- КБЖУ -->
+    <section id="kbju" class="kbju-section">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-icon">
+                    <img src="kbgu.png" alt="КБЖУ" class="icon-img">
+                </div>
+                <h2>Что такое КБЖУ?</h2>
+                <p class="section-subtitle">Основные макронутриенты для здоровья</p>
+            </div>
+            
+            <div class="kbju-grid">
+                <div class="kbju-card kawaii-card">
+                    <div class="kbju-header protein">
+                        <div class="kbju-icon">
+                        </div>
+                        <h3>Белки</h3>
+                        <span class="kbju-calories">4 ккал/г</span>
+                    </div>
+                    <div class="kbju-content">
+                        <p>Строительный материал для мышц, органов, гормонов и ферментов.</p>
+                        <ul class="kbju-list">
+                            <li>Для роста и восстановления тканей</li>
+                            <li>Для иммунной системы</li>
+                            <li>Для производства ферментов</li>
+                        </ul>
+                        <div class="kbju-sources">
+                            <h4>Источники:</h4>
+                            <p>Мясо, рыба, яйца, творог, бобовые, орехи</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="kbju-card kawaii-card">
+                    <div class="kbju-header fat">
+                        <div class="kbju-icon">
+                        </div>
+                        <h3>Жиры</h3>
+                        <span class="kbju-calories">9 ккал/г</span>
+                    </div>
+                    <div class="kbju-content">
+                        <p>Источник энергии, необходим для усвоения витаминов и гормонального баланса.</p>
+                        <ul class="kbju-list">
+                            <li>Для энергии и терморегуляции</li>
+                            <li>Для усвоения витаминов A, D, E, K</li>
+                            <li>Для здоровья кожи и волос</li>
+                        </ul>
+                        <div class="kbju-sources">
+                            <h4>Источники:</h4>
+                            <p>Орехи, авокадо, масло, рыба, семена</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="kbju-card kawaii-card">
+                    <div class="kbju-header carbs">
+                        <div class="kbju-icon">
+                        </div>
+                        <h3>Углеводы</h3>
+                        <span class="kbju-calories">4 ккал/г</span>
+                    </div>
+                    <div class="kbju-content">
+                        <p>Основной источник энергии для организма, особенно для мозга и мышц.</p>
+                        <ul class="kbju-list">
+                            <li>Для энергии и работы мозга</li>
+                            <li>Для пищеварения (клетчатка)</li>
+                            <li>Для запаса энергии (гликоген)</li>
+                        </ul>
+                        <div class="kbju-sources">
+                            <h4>Источники:</h4>
+                            <p>Крупы, фрукты, овощи, хлеб, макароны</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+        <!-- Советы -->
+        <section id="tips" class="tips-section">
+            <div class="container">
+                <div class="section-header">
+                    <div class="section-icon">
+                        <img src="sovet.png" alt="Советы" class="icon-img">
+                    </div>
+                    <h2>Полезные советы</h2>
+                    <p class="section-subtitle">Рекомендации для достижения ваших целей</p>
+                </div>
+                
+                <div class="tips-grid">
+                    <div class="tip-card kawaii-card">
+                        <div class="tip-icon">
+                            <img src="voda.png" alt="Вода" class="icon-img">
+                        </div>
+                        <h3>Пейте воду</h3>
+                        <p>1.5-2 литра воды в день улучшают метаболизм и контролируют аппетит.</p>
+                    </div>
+                    
+                    <div class="tip-card kawaii-card">
+                        <div class="tip-icon">
+                            <img src="son.png" alt="Сон" class="icon-img">
+                        </div>
+                        <h3>Высыпайтесь</h3>
+                        <p>7-9 часов сна помогают регулировать гормоны и восстанавливать организм.</p>
+                    </div>
+                    
+                    <div class="tip-card kawaii-card">
+                        <div class="tip-icon">
+                            <img src="ovosh.png" alt="Овощи" class="icon-img">
+                        </div>
+                        <h3>Ешьте овощи</h3>
+                        <p>Овощи богаты витаминами и клетчаткой, улучшают пищеварение.</p>
+                    </div>
+                    
+                    <div class="tip-card kawaii-card">
+                        <div class="tip-icon">
+                            <img src="hodba.png" alt="Ходьба" class="icon-img">
+                        </div>
+                        <h3>Двигайтесь</h3>
+                        <p>10,000 шагов в день укрепляют сердечно-сосудистую систему.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Контакты -->
+        <section id="contact" class="contact-section">
+            <div class="container">
+                <div class="section-header">
+                    <div class="section-icon">
+                        <img src="contact.png" alt="Контакты" class="icon-img">
+                    </div>
+                    <h2>Свяжитесь с нами</h2>
+                    <p class="section-subtitle">Есть вопросы? Мы всегда рады помочь!</p>
+                </div>
+                
+                <div class="contact-content">
+                    <div class="contact-card kawaii-card">
+                        <div class="contact-icon">
+                    </div>
+                        <h3>Напишите нам</h3>
+                        <p>support@kawaiicalorie.com</p>
+                        <p>Ответим в течение 24 часов</p>
+                    </div>
+                    
+                    <div class="social-card kawaii-card">
+                        <div class="social-icon">
+                     </div>
+                        <h3>Поделитесь с друзьями</h3>
+                        <p>Расскажите о нашем калькуляторе!</p>
+                        <div class="social-buttons">
+                            <a href="#" class="social-btn vk" title="ВКонтакте">
+                                <img src="vk.png" alt="ВКонтакте" class="social-icon-img">
+                            </a>
+                            <a href="#" class="social-btn tg" title="Telegram">
+                                <img src="telegram.png" alt="Telegram" class="social-icon-img">
+                            </a>
+                            <a href="#" class="social-btn wa" title="WhatsApp">
+                                <img src="whatsap.png" alt="WhatsApp" class="social-icon-img">
+                            </a>
+                            <a href="#" class="social-btn insta" title="Instagram">
+                                <img src="instagram.png" alt="Instagram" class="social-icon-img">
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Подвал -->
+    <footer class="kawaii-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <div class="logo-icon">
+                        <img src="icon.png" alt="Логотип" class="icon-img">
+                    </div>
+                    <div class="footer-text">
+                        <h3>Kawaii Calorie</h3>
+                        <p>Точный расчет калорий в милом стиле</p>
+                    </div>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Быстрые ссылки</h4>
+                    <ul>
+                        <li><a href="#calculator"><i class="fas fa-calculator"></i> Калькулятор</a></li>
+                        <li><a href="#formulas"><i class="fas fa-chart-line"></i> Формулы</a></li>
+                        <li><a href="#kbju"><i class="fas fa-utensils"></i> КБЖУ</a></li>
+                        <li><a href="#tips"><i class="fas fa-lightbulb"></i> Советы</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-info">
+                    <h4>Важная информация</h4>
+                    <p>Результаты носят рекомендательный характер. Перед изменением рациона проконсультируйтесь с врачом.</p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>© 2023 Kawaii Calorie. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>// Kawaii Калькулятор Калорий - исправленные формулы
+        document.addEventListener('DOMContentLoaded', function() {
+            // Элементы
+            const calculateBtn = document.getElementById('calculateBtn');
+            const resetBtn = document.getElementById('resetBtn');
+            const resultsContainer = document.getElementById('resultsContainer');
+            const menuToggle = document.getElementById('menuToggle');
+            const navMenu = document.getElementById('navMenu');
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            // Мобильное меню
+            menuToggle.addEventListener('click', function() {
+                navMenu.classList.toggle('active');
+                const icon = this.querySelector('i');
+                icon.classList.toggle('fa-bars');
+                icon.classList.toggle('fa-times');
+            });
+            
+            // Закрыть меню при клике на ссылку
+            navLinks.forEach(link => {
+                link.addEventListener('click', function() {
+                    navMenu.classList.remove('active');
+                    menuToggle.querySelector('i').classList.remove('fa-times');
+                    menuToggle.querySelector('i').classList.add('fa-bars');
+                    
+                    // Обновить активную ссылку
+                    navLinks.forEach(l => l.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+            
+            // Расчет калорий
+            calculateBtn.addEventListener('click', function() {
+                if (!validateForm()) return;
+                
+                const userData = getUserData();
+                const results = calculateCalories(userData);
+                displayResults(results, userData);
+                
+                // Показать результаты с анимацией
+                resultsContainer.classList.add('show');
+                
+                // Прокрутить к результатам
+                setTimeout(() => {
+                    resultsContainer.scrollIntoView({ 
+                        behavior: 'smooth', 
+                        block: 'start' 
+                    });
+                }, 300);
+                
+                // Создать анимацию
+                createFloatingHearts();
+            });
+            
+            // Сброс формы
+            resetBtn.addEventListener('click', function() {
+                // Сбросить значения по умолчанию
+                document.getElementById('age').value = 25;
+                document.getElementById('weight').value = 65;
+                document.getElementById('height').value = 170;
+                document.getElementById('activity').value = 1.55;
+                document.getElementById('formula').value = 'mifflin';
+                document.getElementById('goal').value = 'maintain';
+                
+                resultsContainer.classList.remove('show');
+                showNotification('Форма сброшена! Можно ввести новые данные.', 'info');
+            });
+            
+            // Валидация формы
+            function validateForm() {
+                const age = document.getElementById('age');
+                const weight = document.getElementById('weight');
+                const height = document.getElementById('height');
+                
+                let errors = [];
+                
+                if (!age.value || age.value < 15 || age.value > 100) {
+                    errors.push('Возраст должен быть от 15 до 100 лет');
+                }
+                
+                if (!weight.value || weight.value < 30 || weight.value > 200) {
+                    errors.push('Вес должен быть от 30 до 200 кг');
+                }
+                
+                if (!height.value || height.value < 100 || height.value > 250) {
+                    errors.push('Рост должен быть от 100 до 250 см');
+                }
+                
+                if (errors.length > 0) {
+                    showNotification(errors.join('. '), 'error');
+                    return false;
+                }
+                
+                return true;
+            }
+            
+            // Получить данные пользователя
+            function getUserData() {
+                const gender = document.querySelector('input[name="gender"]:checked').value;
+                const age = parseInt(document.getElementById('age').value);
+                const weight = parseFloat(document.getElementById('weight').value);
+                const height = parseFloat(document.getElementById('height').value);
+                const activity = parseFloat(document.getElementById('activity').value);
+                const formula = document.getElementById('formula').value;
+                const goal = document.getElementById('goal').value;
+                
+                return { gender, age, weight, height, activity, formula, goal };
+            }
+            
+            // Рассчитать калории по правильным формулам
+            function calculateCalories(data) {
+                let bmr;
+                
+                // Формула Миффлина-Сан Жеора (исправленная)
+                if (data.formula === 'mifflin') {
+                    if (data.gender === 'male') {
+                        bmr = (10 * data.weight) + (6.25 * data.height) - (5 * data.age) + 5;
+                    } else {
+                        bmr = (10 * data.weight) + (6.25 * data.height) - (5 * data.age) - 161;
+                    }
+                } 
+                // Формула Харриса-Бенедикта (исправленная по вашим данным)
+                else {
+                    if (data.gender === 'male') {
+                        // BMR = 88.362 + (13.397 × вес) + (4.799 × рост) - (5.677 × возраст)
+                        bmr = 88.362 + (13.397 * data.weight) + (4.799 * data.height) - (5.677 * data.age);
+                    } else {
+                        // BMR = 447.593 + (9.247 × вес) + (3.098 × рост) - (4.330 × возраст)
+                        bmr = 447.593 + (9.247 * data.weight) + (3.098 * data.height) - (4.330 * data.age);
+                    }
+                }
+                
+                // Калории для поддержания веса
+                const maintain = Math.round(bmr * data.activity);
+                
+                // Калории для цели
+                let goalCalories;
+                let goalText;
+                let goalDesc;
+                
+                switch(data.goal) {
+                    case 'loss':
+                        // Дефицит 20% для похудения
+                        goalCalories = Math.round(maintain * 0.8);
+                        goalText = 'Для похудения';
+                        goalDesc = 'Дефицит калорий';
+                        break;
+                    case 'gain':
+                        // Профицит 20% для набора массы
+                        goalCalories = Math.round(maintain * 1.2);
+                        goalText = 'Для набора массы';
+                        goalDesc = 'Профицит калорий';
+                        break;
+                    default:
+                        // Поддержание веса
+                        goalCalories = maintain;
+                        goalText = 'Для поддержания веса';
+                        goalDesc = 'Баланс калорий';
+                }
+                
+                // Рассчитать КБЖУ
+                const macros = calculateMacros(goalCalories, data.goal, data.weight);
+                
+                return {
+                    bmr: Math.round(bmr),
+                    maintain: maintain,
+                    goalCalories: goalCalories,
+                    goalText: goalText,
+                    goalDesc: goalDesc,
+                    formula: data.formula,
+                    macros: macros
+                };
+            }
+            
+            // Рассчитать макронутриенты
+            function calculateMacros(calories, goal, weight) {
+                let protein, fat, carbs;
+                
+                // Белки (г)
+                if (goal === 'loss') {
+                    protein = weight * 2.2; // 2.2 г/кг для похудения
+                } else if (goal === 'gain') {
+                    protein = weight * 1.8; // 1.8 г/кг для набора массы
+                } else {
+                    protein = weight * 1.5; // 1.5 г/кг для поддержания
+                }
+                
+                // Жиры (25-30% от калорий)
+                const fatCalories = calories * 0.25;
+                fat = fatCalories / 9; // 1 г жира = 9 ккал
+                
+                // Углеводы
+                const proteinCalories = protein * 4; // 1 г белка = 4 ккал
+                const remainingCalories = calories - proteinCalories - fatCalories;
+                carbs = remainingCalories / 4; // 1 г углеводов = 4 ккал
+                
+                // Округление
+                protein = Math.round(protein);
+                fat = Math.round(fat);
+                carbs = Math.round(carbs);
+                
+                // Проценты
+                const proteinPercent = Math.round((proteinCalories / calories) * 100);
+                const fatPercent = Math.round((fatCalories / calories) * 100);
+                const carbsPercent = Math.round((remainingCalories / calories) * 100);
+                
+                return {
+                    protein: protein,
+                    fat: fat,
+                    carbs: carbs,
+                    calories: calories,
+                    proteinPercent: proteinPercent,
+                    fatPercent: fatPercent,
+                    carbsPercent: carbsPercent
+                };
+            }
+            
+            // Показать результаты
+            function displayResults(results, userData) {
+                // Название формулы
+                const formulaName = userData.formula === 'mifflin' 
+                    ? 'Миффлина-Сан Жеора' 
+                    : 'Харриса-Бенедикта';
+                
+                document.getElementById('formulaUsed').textContent = `Формула: ${formulaName}`;
+                
+                // Основные результаты
+                document.getElementById('bmrResult').textContent = results.bmr.toLocaleString();
+                document.getElementById('maintainResult').textContent = results.maintain.toLocaleString();
+                document.getElementById('goalResult').textContent = results.goalCalories.toLocaleString();
+                document.getElementById('goalLabel').textContent = results.goalText;
+                document.getElementById('goalDescription').textContent = results.goalDesc;
+                
+                // КБЖУ
+                document.getElementById('proteinResult').textContent = `${results.macros.protein} г`;
+                document.getElementById('fatResult').textContent = `${results.macros.fat} г`;
+                document.getElementById('carbsResult').textContent = `${results.macros.carbs} г`;
+                
+                // Проценты
+                document.getElementById('proteinPercent').textContent = `${results.macros.proteinPercent}%`;
+                document.getElementById('fatPercent').textContent = `${results.macros.fatPercent}%`;
+                document.getElementById('carbsPercent').textContent = `${results.macros.carbsPercent}%`;
+                
+                // Анимация полосок
+                setTimeout(() => {
+                    document.getElementById('proteinBar').style.width = `${results.macros.proteinPercent}%`;
+                    document.getElementById('fatBar').style.width = `${results.macros.fatPercent}%`;
+                    document.getElementById('carbsBar').style.width = `${results.macros.carbsPercent}%`;
+                }, 100);
+                
+                // Показать уведомление
+                showNotification('Расчет завершен! Результаты готовы.', 'success');
+                
+                // Логирование
+                console.log('Расчет калорий:', {
+                    BMR: results.bmr,
+                    Поддержание: results.maintain,
+                    Цель: results.goalCalories,
+                    КБЖУ: results.macros
+                });
+            }
+            
+            // Уведомления
+            function showNotification(message, type = 'info') {
+                // Удалить старые уведомления
+                const oldNotification = document.querySelector('.notification');
+                if (oldNotification) oldNotification.remove();
+                
+                // Создать новое уведомление
+                const notification = document.createElement('div');
+                notification.className = `notification ${type}`;
+                
+                let icon = '';
+                if (type === 'error') icon = '⚠️';
+                if (type === 'success') icon = '✅';
+                
+                notification.innerHTML = `
+                    <span class="notification-icon">${icon}</span>
+                    <span class="notification-text">${message}</span>
+                `;
+                
+                // Стили
+                notification.style.cssText = `
+                    position: fixed;
+                    top: 20px;
+                    right: 20px;
+                    background: white;
+                    border-radius: 15px;
+                    padding: 15px 20px;
+                    box-shadow: 0 5px 15px rgba(255, 158, 192, 0.4);
+                    border: 2px solid var(--pink-light);
+                    display: flex;
+                    align-items: center;
+                    gap: 10px;
+                    z-index: 10000;
+                    animation: slideInRight 0.3s ease, slideOutRight 0.3s ease 2.7s forwards;
+                    max-width: 400px;
+                `;
+                
+                // Цвет в зависимости от типа
+                if (type === 'error') {
+                    notification.style.borderColor = '#ff7ba9';
+                    notification.style.background = '#fff0f5';
+                } else if (type === 'success') {
+                    notification.style.borderColor = '#81c784';
+                    notification.style.background = '#f1f8e9';
+                }
+                
+                document.body.appendChild(notification);
+                
+                // Удалить через 3 секунды
+                setTimeout(() => {
+                    if (notification.parentNode) {
+                        notification.remove();
+                    }
+                }, 3000);
+                
+                // Добавить анимации если их еще нет
+                if (!document.querySelector('#notification-animations')) {
+                    const style = document.createElement('style');
+                    style.id = 'notification-animations';
+                    style.textContent = `
+                        @keyframes slideInRight {
+                            from {
+                                transform: translateX(100%);
+                                opacity: 0;
+                            }
+                            to {
+                                transform: translateX(0);
+                                opacity: 1;
+                            }
+                        }
+                        @keyframes slideOutRight {
+                            from {
+                                transform: translateX(0);
+                                opacity: 1;
+                            }
+                            to {
+                                transform: translateX(100%);
+                                opacity: 0;
+                            }
+                        }
+                    `;
+                    document.head.appendChild(style);
+                }
+            }
+            
+            
+            // Социальные кнопки
+            document.querySelectorAll('.social-btn').forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const platform = this.classList[1];
+                    const pageUrl = encodeURIComponent(window.location.href);
+                    const pageTitle = encodeURIComponent('Kawaii Calorie - Милый калькулятор калорий');
+                    
+                    let shareUrl;
+                    
+                    switch(platform) {
+                        case 'vk':
+                            shareUrl = `https://vk.com/share.php?url=${pageUrl}&title=${pageTitle}`;
+                            break;
+                        case 'tg':
+                            shareUrl = `https://t.me/share/url?url=${pageUrl}&text=${pageTitle}`;
+                            break;
+                        case 'wa':
+                            shareUrl = `https://wa.me/?text=${pageTitle}%20${pageUrl}`;
+                            break;
+                        case 'insta':
+                            showNotification('Скопируйте ссылку и поделитесь в Instagram!', 'info');
+                            return;
+                    }
+                    
+                    window.open(shareUrl, '_blank', 'width=600,height=400');
+                });
+            });
+            
+            // Плавная прокрутка
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    const href = this.getAttribute('href');
+                    if (href === '#') return;
+                    
+                    const target = document.querySelector(href);
+                    if (target) {
+                        e.preventDefault();
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+            
+            // Автоматический расчет при изменении данных
+            const inputsToWatch = ['age', 'weight', 'height', 'activity', 'formula', 'goal'];
+            let calculationTimeout;
+            
+            inputsToWatch.forEach(id => {
+                const element = document.getElementById(id);
+                if (element) {
+                    element.addEventListener('change', function() {
+                        clearTimeout(calculationTimeout);
+                        calculationTimeout = setTimeout(() => {
+                            if (validateForm()) {
+                                const userData = getUserData();
+                                const results = calculateCalories(userData);
+                                displayResults(results, userData);
+                                resultsContainer.classList.add('show');
+                            }
+                        }, 500);
+                    });
+                }
+            });
+            
+            // Рассчитать сразу при загрузке
+            setTimeout(() => {
+                if (validateForm()) {
+                    const userData = getUserData();
+                    const results = calculateCalories(userData);
+                    displayResults(results, userData);
+                }
+            }, 1000);
+            
+            // Предотвратить отправку формы
+            document.addEventListener('submit', function(e) {
+                e.preventDefault();
+            });
+        });</script>
+</body>
+</html>
